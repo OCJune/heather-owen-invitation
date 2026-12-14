@@ -1,8 +1,14 @@
 import "server-only";
 import { createHash } from "node:crypto";
 
-/** Cloudinary 안에서 청첩장 사진을 모아 두는 폴더 */
-const FOLDER = "invitation";
+/** 청첩장 사진 주소(public_id) 앞에 붙이는 이름 */
+const PUBLIC_ID_PREFIX = "invitation";
+
+/**
+ * 청첩장 사진을 모아 두는 Media Library 폴더.
+ * 이 계정은 동적 폴더 방식이라 public_id가 아니라 asset_folder로 폴더가 정해진다.
+ */
+const ASSET_FOLDER = "heather-owen-invitation";
 
 /** Cloudinary 서명: 값을 이름순으로 이어 붙이고 비밀 키를 더해 SHA-1로 만든다. */
 export function signCloudinaryParams(
@@ -37,8 +43,9 @@ export async function uploadRemoteImage(
   }
 
   const params = {
+    asset_folder: ASSET_FOLDER,
     overwrite: "true",
-    public_id: `${FOLDER}/${name}`,
+    public_id: `${PUBLIC_ID_PREFIX}/${name}`,
     timestamp: String(Math.floor(Date.now() / 1000)),
   };
 
